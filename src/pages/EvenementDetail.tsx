@@ -12,6 +12,7 @@ import LightboxImage from "../components/LightboxImage";
 import BoutonPartagerEvenement from "../components/BoutonPartagerEvenement";
 
 import MiniCarteOrganisateur from "../components/MiniCarteOrganisateur";
+import { CircleHelp } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
 export default function EvenementDetail() {
@@ -227,6 +228,20 @@ export default function EvenementDetail() {
             </div>
           </div>
         )}
+
+      <p className="mt-10 flex items-start gap-2 border-t border-gray-200 pt-5 text-xs leading-relaxed text-gray-400">
+        <Link
+          to="/contact#a-propos"
+          className="font-medium text-gray-700 underline underline-offset-2"
+        >
+          <CircleHelp
+            size={16}
+            className="mt-0.5 shrink-0"
+            aria-hidden="true"
+          />
+        </Link>
+        <span>Les informations affichées sont données à titre indicatif.</span>
+      </p>
     </div>
   );
 }

@@ -43,7 +43,7 @@ export default function Contact() {
       <div className="space-y-8 text-gray-700">
         <section className="space-y-3 rounded-xl border border-teal-200 bg-teal-50 p-5 text-teal-950 ">
           <h2 className="text-lg font-bold text-black">
-            Vous organisez un événement skate ?
+            Vous souhaitez ajouter un événement skate ?
           </h2>
           <p>
             Faites connaître votre événement à toute la communauté skate en
@@ -59,17 +59,7 @@ export default function Contact() {
           </button>
 
           <p className="text-sm text-gray-500">
-            Je réponds dès la fin de session.
-          </p>
-        </section>
-
-        <section className="space-y-3 border-t border-gray-200 pt-6">
-          <h2 className="text-lg font-bold text-black">À propos</h2>
-          <p>Skate Event est développé par pur plaisir du skate.</p>
-          <p>
-            Les informations des événements et des fiches organisateurs sont
-            publiées à titre indicatif. Skate Event ne peut être tenu
-            responsable des erreurs ou inexactitudes dans ces contenus.
+            Je vous réponds dès la fin de session 🛹
           </p>
         </section>
 
@@ -92,6 +82,19 @@ export default function Contact() {
               <Coffee size={18} aria-hidden="true" />
               M'offrir un café
             </a>
+          </p>
+        </section>
+
+        <section
+          className="space-y-3 border-t border-gray-200 pt-6"
+          id="a-propos"
+        >
+          <h2 className="text-lg font-bold text-black">À propos</h2>
+          <p>Skate Event est développé par pur plaisir du skate.</p>
+          <p>
+            Les informations des événements et des fiches organisateurs sont
+            publiées à titre indicatif. Skate Event ne peut être tenu
+            responsable des erreurs ou inexactitudes dans ces contenus.
           </p>
         </section>
 
