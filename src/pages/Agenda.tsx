@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { useEvenements } from "../hooks/useEvenements";
 import CarteEvenement from "../components/CarteEvenement";
+import CarteAjouterEvenement from "../components/CarteAjouterEvenement";
 import { getMoisCourant, isWeekend, isMoisCourant } from "../utils/formatters";
 import { Helmet } from "react-helmet-async";
 import MobileFilters from "../components/MobileFilters";
@@ -398,6 +399,9 @@ export default function Agenda() {
             )}
           </>
         )}
+
+        <CarteAjouterEvenement className="mt-8" />
+
         <section className="space-y-4 border-t border-gray-200 pt-6 mt-10">
           <h2 className="text-xl font-bold text-black">
             Liste des contests et événements skate en France
