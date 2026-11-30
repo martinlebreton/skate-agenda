@@ -81,13 +81,20 @@ export default function Annuaire() {
         />
       </Helmet>
       {/* En-tête */}
-      <div className="hidden md:block mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-teal-600">
-          Annuaire
-        </h1>
-        <p className="text-gray-500 mt-1">
+      <div className="mb-8">
+        <p className="mb-2 text-gray-500 md:mt-1">
           Les organisateurs d'événements skate en France
         </p>
+        <div className="flex items-center gap-3">
+          <img
+            src="/logo-skateevent.svg"
+            alt=""
+            className="h-12 w-12 shrink-0 rounded-xl"
+          />
+          <h1 className="text-2xl font-bold tracking-tight text-teal-600 sm:text-3xl">
+            Annuaire
+          </h1>
+        </div>
       </div>
 
       {/* Filtres */}

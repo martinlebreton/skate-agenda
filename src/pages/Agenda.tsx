@@ -153,13 +153,20 @@ export default function Agenda() {
 
       <div className="max-w-6xl mx-auto px-4 py-10">
         {/* En-tête */}
-        <div className=" md:block mb-1">
-          <p className="text-gray-500 mt-1">
+        <div className="mb-5">
+          <p className="mb-2 text-gray-500 md:mt-1">
             Les événements skate à venir partout en France
           </p>
-          <h1 className="text-3xl font-bold tracking-tight text-teal-600">
-            Agenda des événements skate
-          </h1>
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo-skateevent.svg"
+              alt=""
+              className="h-12 w-12 shrink-0 rounded-xl"
+            />
+            <h1 className="text-2xl font-bold tracking-tight text-teal-600 sm:text-3xl">
+              Agenda des événements skate
+            </h1>
+          </div>
         </div>
 
         {/* Filtres */}
@@ -322,7 +329,7 @@ export default function Agenda() {
                       value === "weekend" ? "" : "weekend",
                     )
                   }
-                  className={`shrink-0 rounded-full border px-3 py-2 text-sm font-semibold ${
+                  className={`flex h-10 shrink-0 items-center rounded-full border px-3 text-sm font-semibold ${
                     filtreRapide === "weekend"
                       ? "border-teal-400 bg-teal-400 text-gray-950"
                       : "border-gray-200 bg-white text-gray-700"
@@ -336,7 +343,7 @@ export default function Agenda() {
                   onClick={() =>
                     setFiltreRapide((value) => (value === "mois" ? "" : "mois"))
                   }
-                  className={`shrink-0 rounded-full border px-3 py-2 text-sm font-semibold ${
+                  className={`flex h-10 shrink-0 items-center rounded-full border px-3 text-sm font-semibold ${
                     filtreRapide === "mois"
                       ? "border-teal-400 bg-teal-400 text-gray-950"
                       : "border-gray-200 bg-white text-gray-700"

@@ -94,14 +94,14 @@ export default function MobileFilters({
     <div className="md:hidden">
       <div className="sticky top-0 z-30 -mx-4 border-b border-gray-100 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
         <div className="flex items-center gap-2">
-          <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex h-10 min-w-0 flex-1 items-center gap-2 overflow-x-auto scrollbar-none">
             {quickPills}
           </div>
           <button
             ref={triggerRef}
             type="button"
             onClick={() => setOpen(true)}
-            className="relative flex shrink-0 items-center gap-1.5 rounded-full border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-800"
+            className="relative flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-gray-300 px-3 text-sm font-semibold text-gray-800"
           >
             <Filter size={16} aria-hidden="true" />
             Filtres
