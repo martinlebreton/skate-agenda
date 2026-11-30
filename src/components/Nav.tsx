@@ -40,7 +40,7 @@ export default function Nav() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-gray-100 bg-white">
+      <header className="hidden md:sticky md:top-0 md:block z-40 border-b border-gray-100 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <NavLink
             to="/"

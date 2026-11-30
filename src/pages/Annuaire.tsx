@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { useOrganisateurs } from "../hooks/useOrganisateurs";
 import CarteOrganisateur from "../components/CarteOrganisateur";
 import { Helmet } from "react-helmet-async";
+import MobileFilters from "../components/MobileFilters";
 
 export default function Annuaire() {
   const [filtreRegion, setFiltreRegion] = useState("");
@@ -80,7 +81,7 @@ export default function Annuaire() {
         />
       </Helmet>
       {/* En-tête */}
-      <div className="mb-8">
+      <div className="hidden md:block mb-8">
         <h1 className="text-3xl font-bold tracking-tight text-teal-600">
           Annuaire
         </h1>
@@ -90,7 +91,7 @@ export default function Annuaire() {
       </div>
 
       {/* Filtres */}
-      <div className="flex flex-wrap items-center gap-3 mb-8 p-4 bg-teal-600 rounded-xl">
+      <div className="hidden md:flex flex-wrap items-center gap-3 mb-8 p-4 bg-teal-600 rounded-xl">
         {/* Recherche texte */}
         <input
           type="text"
@@ -138,6 +139,86 @@ export default function Annuaire() {
             Réinitialiser ({actifCount})
           </button>
         )}
+      </div>
+
+      {/* Mobile Filters */}
+      <div className="md:hidden mb-4">
+        <MobileFilters
+          sections={[
+            {
+              id: "region",
+              title: "Région",
+              value: filtreRegion,
+              options: [
+                { value: "", label: "Toutes les régions" },
+                ...regionsDisponibles.map((r) => ({
+                  value: r.slug,
+                  label: r.name,
+                })),
+              ],
+              onChange: setFiltreRegion,
+            },
+            {
+              id: "structure",
+              title: "Structure",
+              value: filtreStructure,
+              options: [
+                { value: "", label: "Toutes les structures" },
+                ...structuresDisponibles.map((s) => ({
+                  value: s.slug,
+                  label: s.name,
+                })),
+              ],
+              onChange: setFiltreStructure,
+            },
+          ]}
+          search={{
+            title: "Rechercher",
+            value: recherche,
+            placeholder: "Nom d’un organisateur…",
+            onChange: setRecherche,
+          }}
+          activeFilters={[
+            ...(filtreRegion
+              ? [
+                  {
+                    key: "region",
+                    label:
+                      regionsDisponibles.find((r) => r.slug === filtreRegion)
+                        ?.name ?? "Région",
+                    onRemove: () => setFiltreRegion(""),
+                  },
+                ]
+              : []),
+            ...(filtreStructure
+              ? [
+                  {
+                    key: "structure",
+                    label:
+                      structuresDisponibles.find(
+                        (s) => s.slug === filtreStructure,
+                      )?.name ?? "Structure",
+                    onRemove: () => setFiltreStructure(""),
+                  },
+                ]
+              : []),
+            ...(recherche
+              ? [
+                  {
+                    key: "recherche",
+                    label: `« ${recherche} »`,
+                    onRemove: () => setRecherche(""),
+                  },
+                ]
+              : []),
+          ]}
+          resultCount={resultats.length}
+          onReset={() => {
+            setFiltreRegion("");
+            setFiltreStructure("");
+            setRecherche("");
+          }}
+        />
       </div>
 
       {/* États */}

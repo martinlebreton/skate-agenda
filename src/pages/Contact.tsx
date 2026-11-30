@@ -27,7 +27,7 @@ export default function Contact() {
         <title>Contact - Skate Event</title>
         <meta
           name="description"
-          content="Contactez Skate Event pour ajouter un événement skate à l'agenda ou soutenir le projet."
+          content="Contactez Skate Event pour ajouter votre événement skate à l'agenda ou soutenir le projet."
         />
       </Helmet>
 

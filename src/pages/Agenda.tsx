@@ -3,6 +3,7 @@ import { useEvenements } from "../hooks/useEvenements";
 import CarteEvenement from "../components/CarteEvenement";
 import { getMoisCourant, isWeekend, isMoisCourant } from "../utils/formatters";
 import { Helmet } from "react-helmet-async";
+import MobileFilters from "../components/MobileFilters";
 
 type FiltreRapide = "" | "weekend" | "mois";
 
@@ -143,7 +144,7 @@ export default function Agenda() {
   return (
     <>
       <Helmet>
-        <title>Agenda skate — Événements en France</title>
+        <title>Agenda des événements skate en France - Skate Event</title>
         <meta
           name="description"
           content="Retrouvez tous les événements skate à venir en France : contests, battles, sessions, initiations. Filtrez par région et discipline."
@@ -152,17 +153,17 @@ export default function Agenda() {
 
       <div className="max-w-6xl mx-auto px-4 py-10">
         {/* En-tête */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-teal-600">
-            Agenda des événementsskate
-          </h1>
+        <div className=" md:block mb-1">
           <p className="text-gray-500 mt-1">
             Les événements skate à venir partout en France
           </p>
+          <h1 className="text-3xl font-bold tracking-tight text-teal-600">
+            Agenda des événements skate
+          </h1>
         </div>
 
         {/* Filtres */}
-        <div className="flex flex-wrap items-center gap-3 mb-8 p-4 bg-teal-600 rounded-xl">
+        <div className="hidden md:flex flex-wrap items-center gap-3 mb-8 p-4 bg-teal-600 rounded-xl">
           {/* Filtres rapides */}
           {btnRapide("weekend", "Ce week-end")}
           {btnRapide("mois", `En ${moisLabel}`)}
@@ -217,11 +218,135 @@ export default function Agenda() {
                 setFiltreType("");
                 setFiltreRapide("");
               }}
-              className="text-sm px-3 py-2 rounded-lg border bg-black text-white hover:bg-teal-800 transition-colors"
+              className="text-sm px-3 py-2 rounded-lg border bg-teal-900 text-white hover:bg-teal-800 transition-colors"
             >
-              Réinitialiser ({actifCount})
+              Effacer ({actifCount})
             </button>
           )}
+        </div>
+
+        {/* Filtres mobiles */}
+        <div className="md:hidden mb-8">
+          <MobileFilters
+            sections={[
+              {
+                id: "region",
+                title: "Région",
+                value: filtreRegion,
+                options: [
+                  { value: "", label: "Toutes les régions" },
+                  ...regionsDisponibles.map((r) => ({
+                    value: r.slug,
+                    label: r.name,
+                  })),
+                ],
+                onChange: setFiltreRegion,
+              },
+              {
+                id: "discipline",
+                title: "Discipline",
+                value: filtreDiscipline,
+                options: [
+                  { value: "", label: "Toutes les disciplines" },
+                  ...disciplinesDisponibles.map((d) => ({
+                    value: d.slug,
+                    label: d.name,
+                  })),
+                ],
+                onChange: setFiltreDiscipline,
+              },
+              {
+                id: "type",
+                title: "Type d'événement",
+                value: filtreType,
+                options: [
+                  { value: "", label: "Tous les types" },
+                  ...typesDisponibles.map((t) => ({
+                    value: t.slug,
+                    label: t.name,
+                  })),
+                ],
+                onChange: setFiltreType,
+              },
+            ]}
+            activeFilters={[
+              ...(filtreRegion
+                ? [
+                    {
+                      key: "region",
+                      label:
+                        regionsDisponibles.find((r) => r.slug === filtreRegion)
+                          ?.name ?? "Région",
+                      onRemove: () => setFiltreRegion(""),
+                    },
+                  ]
+                : []),
+              ...(filtreDiscipline
+                ? [
+                    {
+                      key: "discipline",
+                      label:
+                        disciplinesDisponibles.find(
+                          (d) => d.slug === filtreDiscipline,
+                        )?.name ?? "Discipline",
+                      onRemove: () => setFiltreDiscipline(""),
+                    },
+                  ]
+                : []),
+              ...(filtreType
+                ? [
+                    {
+                      key: "type",
+                      label:
+                        typesDisponibles.find((t) => t.slug === filtreType)
+                          ?.name ?? "Type",
+                      onRemove: () => setFiltreType(""),
+                    },
+                  ]
+                : []),
+            ]}
+            resultCount={evenements.length}
+            onReset={() => {
+              setFiltreRegion("");
+              setFiltreDiscipline("");
+              setFiltreType("");
+              setFiltreRapide("");
+            }}
+            quickPills={
+              <>
+                <button
+                  type="button"
+                  aria-pressed={filtreRapide === "weekend"}
+                  onClick={() =>
+                    setFiltreRapide((value) =>
+                      value === "weekend" ? "" : "weekend",
+                    )
+                  }
+                  className={`shrink-0 rounded-full border px-3 py-2 text-sm font-semibold ${
+                    filtreRapide === "weekend"
+                      ? "border-teal-400 bg-teal-400 text-gray-950"
+                      : "border-gray-200 bg-white text-gray-700"
+                  }`}
+                >
+                  Ce week-end
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={filtreRapide === "mois"}
+                  onClick={() =>
+                    setFiltreRapide((value) => (value === "mois" ? "" : "mois"))
+                  }
+                  className={`shrink-0 rounded-full border px-3 py-2 text-sm font-semibold ${
+                    filtreRapide === "mois"
+                      ? "border-teal-400 bg-teal-400 text-gray-950"
+                      : "border-gray-200 bg-white text-gray-700"
+                  }`}
+                >
+                  {moisLabel}
+                </button>
+              </>
+            }
+          />
         </div>
 
         {/* États */}
@@ -252,7 +377,7 @@ export default function Agenda() {
                 role="region"
                 aria-label="Événements à venir"
                 tabIndex={0}
-                className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:snap-none md:pb-0 lg:grid-cols-3"
+                className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 focus-visible:outline-2 focus-visible:outline-teal-700 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:snap-none md:pb-0 lg:grid-cols-3"
               >
                 {evenements.map((evt) => (
                   <div
