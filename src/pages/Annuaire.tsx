@@ -41,7 +41,8 @@ export default function Annuaire() {
       (organisateurs ?? [])
         .filter((org) => {
           // Uniquement les organisateurs actifs
-          if (!org.infosOrganisateur.orgStatut?.includes("active")) return false;
+          if (!org.infosOrganisateur.orgStatut?.includes("active"))
+            return false;
 
           if (
             filtreRegion &&
@@ -60,7 +61,9 @@ export default function Annuaire() {
             return false;
           return true;
         })
-        .sort((a, b) => Number(b.databaseId === 18) - Number(a.databaseId === 18)),
+        .sort(
+          (a, b) => Number(b.databaseId === 18) - Number(a.databaseId === 18),
+        ),
     [organisateurs, filtreRegion, filtreStructure, recherche],
   );
 
@@ -71,7 +74,7 @@ export default function Annuaire() {
   ).length;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
+    <div className="max-w-6xl mx-auto px-4 py-4">
       <Helmet>
         <title>
           Annuaire des associations organisatrices d'événements skate - Skate
@@ -83,7 +86,7 @@ export default function Annuaire() {
         />
       </Helmet>
       {/* En-tête */}
-      <div className="mb-8">
+      <div className="mb-5 md:mb-8">
         <p className="mb-2 text-gray-500 md:mt-1">
           Les organisateurs d'événements skate en France
         </p>
@@ -94,7 +97,7 @@ export default function Annuaire() {
             className="h-12 w-12 shrink-0 rounded-xl"
           />
           <h1 className="text-2xl font-bold tracking-tight text-teal-600 sm:text-3xl">
-            Annuaire
+            Skate Event - L'annuaire
           </h1>
         </div>
       </div>
@@ -151,7 +154,7 @@ export default function Annuaire() {
       </div>
 
       {/* Mobile Filters */}
-      <div className="md:hidden mb-4">
+      <div className="md:hidden mb-8">
         <MobileFilters
           sections={[
             {

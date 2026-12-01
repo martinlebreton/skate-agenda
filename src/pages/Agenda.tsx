@@ -5,8 +5,26 @@ import CarteAjouterEvenement from "../components/CarteAjouterEvenement";
 import { getMoisCourant, isWeekend, isMoisCourant } from "../utils/formatters";
 import { Helmet } from "react-helmet-async";
 import MobileFilters from "../components/MobileFilters";
+import CarteOrganisateur from "../components/CarteOrganisateur";
+import { useOrganisateurs } from "../hooks/useOrganisateurs";
+import type { Organisateur } from "../types";
 
 type FiltreRapide = "" | "weekend" | "mois";
+
+function choisirAuHasard<T>(elements: T[]): T | undefined {
+  return elements[Math.floor(Math.random() * elements.length)];
+}
+
+function possedeStructure(org: Organisateur, structureRecherchee: string) {
+  return org.structures.nodes.some(({ name, slug }) =>
+    `${name}${slug}`
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "")
+      .includes(structureRecherchee),
+  );
+}
 
 export default function Agenda() {
   const [filtreRegion, setFiltreRegion] = useState("");
@@ -15,6 +33,39 @@ export default function Agenda() {
   const [filtreRapide, setFiltreRapide] = useState<FiltreRapide>("");
 
   const { data, isLoading, isError } = useEvenements();
+  const {
+    data: organisateurs,
+    isLoading: organisateursLoading,
+    isError: organisateursError,
+  } = useOrganisateurs();
+
+  const decouvertes = useMemo(() => {
+    const organisateursActifs = (organisateurs ?? []).filter((org) =>
+      org.infosOrganisateur.orgStatut?.includes("active"),
+    );
+    const selectionner = (structure: string) =>
+      choisirAuHasard(
+        organisateursActifs.filter((org) => possedeStructure(org, structure)),
+      );
+
+    return [
+      {
+        titre: "Une association",
+        organisateur: selectionner("association"),
+        message: "Aucune association à découvrir pour le moment.",
+      },
+      {
+        titre: "Un skateshop",
+        organisateur: selectionner("skateshop"),
+        message: "Aucun skateshop à découvrir pour le moment.",
+      },
+      {
+        titre: "Un skatepark",
+        organisateur: selectionner("skatepark"),
+        message: "Aucun skatepark à découvrir pour le moment.",
+      },
+    ];
+  }, [organisateurs]);
 
   const moisLabel = getMoisCourant();
 
@@ -152,7 +203,7 @@ export default function Agenda() {
         />
       </Helmet>
 
-      <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="max-w-6xl mx-auto px-4 py-4">
         {/* En-tête */}
         <div className="mb-5">
           <p className="mb-2 text-gray-500 md:mt-1">
@@ -165,7 +216,7 @@ export default function Agenda() {
               className="h-12 w-12 shrink-0 rounded-xl"
             />
             <h1 className="text-2xl font-bold tracking-tight text-teal-600 sm:text-3xl">
-              Agenda des événements skate
+              Skate Event - L'agenda
             </h1>
           </div>
         </div>
@@ -408,6 +459,32 @@ export default function Agenda() {
             )}
           </>
         )}
+
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {decouvertes.map(({ titre, organisateur, message }) => (
+            <section key={titre} className="space-y-3">
+              <h2 className="flex flex-col">
+                <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  Découvrez
+                </span>
+                <span className="text-xl font-bold text-teal-600">{titre}</span>
+              </h2>
+              {organisateursLoading ? (
+                <p className="text-sm text-gray-400">
+                  Chargement des recommandations…
+                </p>
+              ) : organisateursError ? (
+                <p className="text-sm text-red-500">
+                  Erreur de chargement des organisateurs.
+                </p>
+              ) : organisateur ? (
+                <CarteOrganisateur org={organisateur} />
+              ) : (
+                <p className="text-sm text-gray-400">{message}</p>
+              )}
+            </section>
+          ))}
+        </div>
 
         <CarteAjouterEvenement className="mt-8" />
 

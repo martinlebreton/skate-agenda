@@ -4,7 +4,7 @@ import CarteAjouterEvenement from "../components/CarteAjouterEvenement";
 
 export default function Contact() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10">
+    <div className="max-w-3xl mx-auto px-4 py-4">
       <Helmet>
         <title>Contact - Skate Event</title>
         <meta
@@ -56,6 +56,10 @@ export default function Contact() {
             Les informations des événements et des fiches organisateurs sont
             publiées à titre indicatif. Skate Event ne peut être tenu
             responsable des erreurs ou inexactitudes dans ces contenus.
+          </p>
+          <p>
+            Responsable de la publication : Martin Lebreton -
+            martinlebreton@gmail.com
           </p>
         </section>
       </div>
