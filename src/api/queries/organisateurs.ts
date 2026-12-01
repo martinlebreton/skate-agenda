@@ -5,6 +5,7 @@ export const GET_ORGANISATEURS = gql`
     organisateurs(first: 100) {
       nodes {
         id
+        databaseId
         title
         slug
         featuredImage {

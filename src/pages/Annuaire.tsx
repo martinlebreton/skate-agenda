@@ -38,27 +38,29 @@ export default function Annuaire() {
   // Filtrage
   const resultats = useMemo(
     () =>
-      (organisateurs ?? []).filter((org) => {
-        // Uniquement les organisateurs actifs
-        if (!org.infosOrganisateur.orgStatut?.includes("active")) return false;
+      (organisateurs ?? [])
+        .filter((org) => {
+          // Uniquement les organisateurs actifs
+          if (!org.infosOrganisateur.orgStatut?.includes("active")) return false;
 
-        if (
-          filtreRegion &&
-          !org.regions.nodes.some((r) => r.slug === filtreRegion)
-        )
-          return false;
-        if (
-          filtreStructure &&
-          !org.structures.nodes.some((s) => s.slug === filtreStructure)
-        )
-          return false;
-        if (
-          recherche &&
-          !org.title.toLowerCase().includes(recherche.toLowerCase())
-        )
-          return false;
-        return true;
-      }),
+          if (
+            filtreRegion &&
+            !org.regions.nodes.some((r) => r.slug === filtreRegion)
+          )
+            return false;
+          if (
+            filtreStructure &&
+            !org.structures.nodes.some((s) => s.slug === filtreStructure)
+          )
+            return false;
+          if (
+            recherche &&
+            !org.title.toLowerCase().includes(recherche.toLowerCase())
+          )
+            return false;
+          return true;
+        })
+        .sort((a, b) => Number(b.databaseId === 18) - Number(a.databaseId === 18)),
     [organisateurs, filtreRegion, filtreStructure, recherche],
   );
 
