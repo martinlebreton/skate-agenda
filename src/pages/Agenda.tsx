@@ -460,14 +460,14 @@ export default function Agenda() {
           </>
         )}
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-y-10 sm:grid-cols-3 sm:gap-6">
           {decouvertes.map(({ titre, organisateur, message }) => (
             <section key={titre} className="space-y-3">
               <h2 className="flex flex-col">
                 <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                   Découvrez
                 </span>
-                <span className="text-xl font-bold text-teal-600">{titre}</span>
+                <span className="text-xl font-bold text-rose-400">{titre}</span>
               </h2>
               {organisateursLoading ? (
                 <p className="text-sm text-gray-400">
