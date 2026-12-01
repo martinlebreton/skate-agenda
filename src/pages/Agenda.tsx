@@ -359,8 +359,17 @@ export default function Agenda() {
 
         {/* États */}
         {isLoading && (
-          <div className="flex items-center justify-center py-20 text-gray-400">
-            Chargement des événements…
+          <div
+            role="status"
+            className="flex flex-col items-center justify-center gap-3 py-20 text-gray-400"
+          >
+            <img
+              src="/logo-skateevent.svg"
+              alt=""
+              aria-hidden="true"
+              className="h-12 w-12 animate-spin rounded-xl"
+            />
+            <span>Chargement des événements…</span>
           </div>
         )}
         {isError && (
