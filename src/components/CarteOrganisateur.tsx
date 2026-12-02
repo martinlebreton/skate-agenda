@@ -49,7 +49,9 @@ export default function CarteOrganisateur({ org }: { org: Organisateur }) {
             <p className="text-sm text-brand-ink">{infos.orgVille}</p>
           )}
           {org.regions.nodes.map((r) => (
-            <Tag key={r.slug}>{r.name}</Tag>
+            <Tag key={r.slug} variant="region">
+              {r.name}
+            </Tag>
           ))}
         </div>
       </div>
