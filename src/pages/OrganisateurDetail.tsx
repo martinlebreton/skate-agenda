@@ -5,6 +5,7 @@ import { useEvenementsOrganisateur } from "../hooks/useEvenementsOrganisateur";
 import MiniCarteEvenement from "../components/MiniCarteEvenement";
 import { Helmet } from "react-helmet-async";
 import { formatMetaDescription } from "../utils/formatters";
+import Tag from "../components/Tag";
 
 export default function OrganisateurDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -19,7 +20,7 @@ export default function OrganisateurDetail() {
 
   if (isLoading)
     return (
-      <div className="flex items-center justify-center py-40 text-gray-400">
+      <div className="flex items-center justify-center py-40 text-brand-ink">
         Chargement…
       </div>
     );
@@ -62,7 +63,7 @@ export default function OrganisateurDetail() {
       {/* Retour */}
       <Link
         to="/organisateurs"
-        className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-black transition-colors mb-6"
+        className="mb-6 inline-flex min-h-11 items-center gap-1 text-sm text-brand-ink transition-colors hover:text-ink motion-reduce:transition-none"
       >
         ← Retour à l'annuaire
       </Link>
@@ -83,48 +84,38 @@ export default function OrganisateurDetail() {
       {/* Tags */}
       <div className="flex flex-wrap gap-2 mb-4">
         {org.structures.nodes.map((s) => (
-          <span
-            key={s.slug}
-            className="bg-black text-white text-xs font-semibold px-3 py-1 rounded-full"
-          >
-            {s.name}
-          </span>
+          <Tag key={s.slug}>{s.name}</Tag>
         ))}
         {org.regions.nodes.map((r) => (
-          <span
-            key={r.slug}
-            className="bg-teal-100 text-teal-800 text-xs px-3 py-1 rounded-full"
-          >
-            {r.name}
-          </span>
+          <Tag key={r.slug}>{r.name}</Tag>
         ))}
       </div>
 
       {/* Nom */}
 
-      <h1 className="text-4xl text-teal-600 font-bold tracking-tight mb-6">
+      <h1 className="mb-6 text-4xl font-bold tracking-tight text-brand-ink">
         {org.title}
       </h1>
 
       {/* Infos de contact */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 p-5 bg-gray-100 rounded-2xl">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 p-5 bg-white rounded-2xl">
         {(infos.orgVille || infos.orgCodePostal) && (
           <div>
-            <p className="text-xs text-gray-400 uppercase font-semibold mb-1">
+            <p className="mb-1 text-xs font-semibold uppercase text-gray-600">
               Ville
             </p>
             <p className="text-sm font-medium">
               {[infos.orgCodePostal, infos.orgVille].filter(Boolean).join(" ")}
             </p>
             {infos.orgAdresse && (
-              <p className="text-xs text-gray-400 mt-0.5">{infos.orgAdresse}</p>
+              <p className="mt-0.5 text-xs text-gray-600">{infos.orgAdresse}</p>
             )}
           </div>
         )}
 
         {infos.orgSiteWeb && (
           <div>
-            <p className="text-xs text-gray-400 uppercase font-semibold mb-1">
+            <p className="mb-1 text-xs font-semibold uppercase text-gray-600">
               Site web
             </p>
 
@@ -141,7 +132,7 @@ export default function OrganisateurDetail() {
 
         {infos.orgInstagram && (
           <div>
-            <p className="text-xs text-gray-400 uppercase font-semibold mb-1">
+            <p className="mb-1 text-xs font-semibold uppercase text-gray-600">
               Instagram
             </p>
 
@@ -160,7 +151,7 @@ export default function OrganisateurDetail() {
 
         {infos.orgTelephone && (
           <div>
-            <p className="text-xs text-gray-400 uppercase font-semibold mb-1">
+            <p className="mb-1 text-xs font-semibold uppercase text-gray-600">
               Téléphone
             </p>
             <a
@@ -176,7 +167,7 @@ export default function OrganisateurDetail() {
       {/* Description */}
       {infos.orgDescription && (
         <div className="mb-8">
-          <h2 className="text-lg font-bold text-teal-600 mb-3">À propos</h2>
+          <h2 className="mb-3 text-lg font-bold text-brand-ink">À propos</h2>
           <div
             className="prose prose-sm max-w-none text-gray-600 leading-relaxed"
             dangerouslySetInnerHTML={{ __html: infos.orgDescription }}
@@ -186,19 +177,19 @@ export default function OrganisateurDetail() {
 
       {/* Événements à venir */}
       <div className="mb-8">
-        <h2 className="text-lg font-bold mb-3 text-teal-600">
+        <h2 className="mb-3 text-lg font-bold text-brand-ink">
           Événements à venir
           {!evtLoading && (
-            <span className="ml-2 text-sm font-normal text-gray-400">
+            <span className="ml-2 text-sm font-normal text-gray-600">
               ({aVenir.length})
             </span>
           )}
         </h2>
 
-        {evtLoading && <p className="text-gray-400 text-sm">Chargement…</p>}
+        {evtLoading && <p className="text-sm text-brand-ink">Chargement…</p>}
 
         {!evtLoading && aVenir.length === 0 && (
-          <p className="text-sm text-gray-400">Aucun événement à venir.</p>
+          <p className="text-sm text-gray-600">Aucun événement à venir.</p>
         )}
 
         {!evtLoading && aVenir.length > 0 && (
@@ -218,10 +209,10 @@ export default function OrganisateurDetail() {
             className="flex items-center gap-2 text-lg font-bold mb-3 hover:text-gray-500 transition-colors"
           >
             <span>Archives</span>
-            <span className="text-sm font-normal text-gray-400">
+            <span className="text-sm font-normal text-gray-600">
               ({archives.length})
             </span>
-            <span className="text-sm text-teal-600 ml-1">
+            <span className="ml-1 text-sm text-brand-ink">
               {archivesOuvertes ? "▲" : "▼"}
             </span>
           </button>

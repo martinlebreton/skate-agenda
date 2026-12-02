@@ -24,21 +24,24 @@ export default function CarteAjouterEvenement({ className = "" }: { className?: 
   return (
     <>
       <section
-        className={`space-y-3 rounded-xl border border-teal-200 bg-teal-50 p-5 text-teal-950 ${className}`}
+        className={`space-y-3 rounded-2xl bg-brand p-5 text-ink ${className}`}
       >
-        <h2 className="text-lg font-bold text-black">
-          Vous souhaitez ajouter un événement skate ?
+        <h2 className="text-lg font-bold text-ink">
+          Un contest près de chez toi ? Ajoute-le, ça prend 2 minutes.
         </h2>
-        <p>Faites connaître votre événement à toute la communauté skate en France.</p>
+        <p>
+          Faites connaître votre événement à toute la communauté skate en
+          France.
+        </p>
         <button
           type="button"
           onClick={() => setIsTallyOpen(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-teal-700"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-semibold text-white transition-colors hover:bg-brand-ink motion-reduce:transition-none"
         >
           <Plus size={18} aria-hidden="true" />
           Ajouter un événement
         </button>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-ink">
           Je vous réponds dès la fin de session 🛹
         </p>
       </section>
@@ -58,7 +61,7 @@ export default function CarteAjouterEvenement({ className = "" }: { className?: 
               type="button"
               onClick={() => setIsTallyOpen(false)}
               aria-label="Fermer le formulaire"
-              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm transition-colors hover:bg-gray-100 hover:text-black focus-visible:outline-2 focus-visible:outline-teal-700"
+              className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 bg-white text-ink shadow-sm transition-colors hover:bg-page motion-reduce:transition-none"
             >
               <X size={18} aria-hidden="true" />
             </button>

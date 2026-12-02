@@ -26,7 +26,7 @@ export default function LightboxImage({ src, alt, className }: Props) {
           onClick={() => setOpen(true)}
           aria-label="Agrandir l’image"
           title="Agrandir l’image"
-          className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-xl border border-white/80 bg-black/60 text-white shadow-md backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-white"
+          className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/80 bg-black/60 text-white shadow-md backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-2 motion-reduce:transition-none"
         >
           <Maximize2 size={17} strokeWidth={2} aria-hidden="true" />
         </button>

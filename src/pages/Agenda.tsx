@@ -8,6 +8,10 @@ import MobileFilters from "../components/MobileFilters";
 import CarteOrganisateur from "../components/CarteOrganisateur";
 import { useOrganisateurs } from "../hooks/useOrganisateurs";
 import type { Organisateur } from "../types";
+import FilterPill from "../components/FilterPill";
+import SectionHeading from "../components/SectionHeading";
+import SelectPill from "../components/SelectPill";
+import PageHeader from "../components/PageHeader";
 
 type FiltreRapide = "" | "weekend" | "mois";
 
@@ -171,8 +175,6 @@ export default function Agenda() {
     ],
   );
 
-  const selectClass =
-    "text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-black cursor-pointer";
   const actifCount = [
     filtreRegion,
     filtreDiscipline,
@@ -180,17 +182,21 @@ export default function Agenda() {
     filtreRapide,
   ].filter(Boolean).length;
 
+  const reinitialiserFiltres = () => {
+    setFiltreRegion("");
+    setFiltreDiscipline("");
+    setFiltreType("");
+    setFiltreRapide("");
+  };
+
   const btnRapide = (valeur: FiltreRapide, label: string) => (
-    <button
-      onClick={() => setFiltreRapide((v) => (v === valeur ? "" : valeur))}
-      className={`text-sm px-3 py-2 rounded-lg border transition-colors ${
-        filtreRapide === valeur
-          ? "bg-black text-white border-black"
-          : "border text-teal-100 bg-teal-600 hover:bg-teal-800"
-      }`}
-    >
-      {label}
-    </button>
+    <FilterPill
+      label={label}
+      active={filtreRapide === valeur}
+      onClick={() =>
+        setFiltreRapide((current) => (current === valeur ? "" : valeur))
+      }
+    />
   );
 
   return (
@@ -204,36 +210,24 @@ export default function Agenda() {
       </Helmet>
 
       <div className="max-w-6xl mx-auto px-4 py-4">
-        {/* En-tête */}
-        <div className="mb-5">
-          <p className="mb-2 text-gray-500 md:mt-1">
-            Les événements skate à venir partout en France
-          </p>
-          <div className="flex items-center gap-3">
-            <img
-              src="/logo-skateevent.svg"
-              alt=""
-              className="h-12 w-12 shrink-0 rounded-xl"
-            />
-            <h1 className="text-2xl font-bold tracking-tight text-teal-600 sm:text-3xl">
-              Skate Event - L'agenda
-            </h1>
-          </div>
-        </div>
+        <PageHeader
+          title="Skate Event - L'agenda"
+          subtitle="Les événements skate à venir partout en France"
+        />
 
         {/* Filtres */}
-        <div className="hidden md:flex flex-wrap items-center gap-3 mb-8 p-4 bg-teal-600 rounded-xl">
+        <div className="hidden md:flex flex-wrap items-center gap-3 mb-8 p-4 bg-brand rounded-2xl">
           {/* Filtres rapides */}
           {btnRapide("weekend", "Ce week-end")}
           {btnRapide("mois", `En ${moisLabel}`)}
 
-          <div className="w-px h-6 bg-gray-200 mx-1" />
+          <div className="mx-1 h-6 w-px bg-ink/25" />
 
           {/* Filtres taxonomie */}
-          <select
+          <SelectPill
             value={filtreRegion}
-            onChange={(e) => setFiltreRegion(e.target.value)}
-            className={selectClass}
+            label="Filtrer par région"
+            onChange={setFiltreRegion}
           >
             <option value="">Toutes les régions</option>
             {regionsDisponibles.map((r) => (
@@ -241,12 +235,12 @@ export default function Agenda() {
                 {r.name}
               </option>
             ))}
-          </select>
+          </SelectPill>
 
-          <select
+          <SelectPill
             value={filtreDiscipline}
-            onChange={(e) => setFiltreDiscipline(e.target.value)}
-            className={selectClass}
+            label="Filtrer par discipline"
+            onChange={setFiltreDiscipline}
           >
             <option value="">Toutes les disciplines</option>
             {disciplinesDisponibles.map((d) => (
@@ -254,12 +248,12 @@ export default function Agenda() {
                 {d.name}
               </option>
             ))}
-          </select>
+          </SelectPill>
 
-          <select
+          <SelectPill
             value={filtreType}
-            onChange={(e) => setFiltreType(e.target.value)}
-            className={selectClass}
+            label="Filtrer par type d'événement"
+            onChange={setFiltreType}
           >
             <option value="">Tous les types</option>
             {typesDisponibles.map((t) => (
@@ -267,17 +261,12 @@ export default function Agenda() {
                 {t.name}
               </option>
             ))}
-          </select>
+          </SelectPill>
 
           {actifCount > 0 && (
             <button
-              onClick={() => {
-                setFiltreRegion("");
-                setFiltreDiscipline("");
-                setFiltreType("");
-                setFiltreRapide("");
-              }}
-              className="text-sm px-3 py-2 rounded-lg border bg-teal-900 text-white hover:bg-teal-800 transition-colors"
+              onClick={reinitialiserFiltres}
+              className="min-h-11 rounded-full border-2 border-ink bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-ink motion-reduce:transition-none"
             >
               Effacer ({actifCount})
             </button>
@@ -365,44 +354,25 @@ export default function Agenda() {
                 : []),
             ]}
             resultCount={evenements.length}
-            onReset={() => {
-              setFiltreRegion("");
-              setFiltreDiscipline("");
-              setFiltreType("");
-              setFiltreRapide("");
-            }}
+            onReset={reinitialiserFiltres}
             quickPills={
               <>
-                <button
-                  type="button"
-                  aria-pressed={filtreRapide === "weekend"}
+                <FilterPill
+                  label="Ce week-end"
+                  active={filtreRapide === "weekend"}
                   onClick={() =>
                     setFiltreRapide((value) =>
                       value === "weekend" ? "" : "weekend",
                     )
                   }
-                  className={`flex h-10 shrink-0 items-center rounded-full border px-3 text-sm font-semibold ${
-                    filtreRapide === "weekend"
-                      ? "border-teal-400 bg-teal-400 text-gray-950"
-                      : "border-gray-200 bg-white text-gray-700"
-                  }`}
-                >
-                  Ce week-end
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={filtreRapide === "mois"}
+                />
+                <FilterPill
+                  label={moisLabel}
+                  active={filtreRapide === "mois"}
                   onClick={() =>
                     setFiltreRapide((value) => (value === "mois" ? "" : "mois"))
                   }
-                  className={`flex h-10 shrink-0 items-center rounded-full border px-3 text-sm font-semibold ${
-                    filtreRapide === "mois"
-                      ? "border-teal-400 bg-teal-400 text-gray-950"
-                      : "border-gray-200 bg-white text-gray-700"
-                  }`}
-                >
-                  {moisLabel}
-                </button>
+                />
               </>
             }
           />
@@ -412,7 +382,7 @@ export default function Agenda() {
         {isLoading && (
           <div
             role="status"
-            className="flex flex-col items-center justify-center gap-3 py-20 text-gray-400"
+            className="flex flex-col items-center justify-center gap-3 py-20 text-brand-ink"
           >
             <img
               src="/logo-skateevent.svg"
@@ -424,7 +394,7 @@ export default function Agenda() {
           </div>
         )}
         {isError && (
-          <div className="text-red-500 py-10 text-center">
+          <div className="py-10 text-center text-accent">
             Erreur de chargement des événements.
           </div>
         )}
@@ -432,55 +402,76 @@ export default function Agenda() {
         {/* Résultats */}
         {!isLoading && !isError && (
           <>
-            <p className="text-lg text-gray-800 mb-4">
-              {evenements.length} événement{evenements.length > 1 ? "s" : ""}
-            </p>
-
             {evenements.length === 0 ? (
-              <div className="text-center py-20 text-gray-400">
-                Aucun événement à venir ne correspond à ces filtres.
+              <div className="py-16 text-center">
+                <h2 className="text-xl font-bold text-ink">
+                  Rien de prévu pour ces filtres…
+                </h2>
+                <p className="mt-2 text-brand-ink">
+                  Va rouler ailleurs, ou ajuste ta recherche.
+                </p>
+                <button
+                  type="button"
+                  onClick={reinitialiserFiltres}
+                  className="mt-5 min-h-11 rounded-full border-2 border-ink bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-ink motion-reduce:transition-none"
+                >
+                  Réinitialiser les filtres
+                </button>
               </div>
             ) : (
-              <div
-                role="region"
-                aria-label="Événements à venir"
-                tabIndex={0}
-                className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 focus-visible:outline-2 focus-visible:outline-teal-700 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:snap-none md:pb-0 lg:grid-cols-3"
-              >
-                {evenements.map((evt) => (
-                  <div
-                    key={evt.id}
-                    className="w-[82%] shrink-0 snap-start md:w-auto md:shrink"
-                  >
-                    <CarteEvenement evt={evt} />
-                  </div>
-                ))}
-              </div>
+              <>
+                <p className="mb-4 text-lg font-semibold text-ink">
+                  {evenements.length} session
+                  {evenements.length === 1 ? "" : "s"} à venir
+                </p>
+                <div
+                  role="region"
+                  aria-label="Sessions à venir"
+                  tabIndex={0}
+                  className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:snap-none md:pb-0 lg:grid-cols-3"
+                >
+                  {evenements.map((evt) => (
+                    <div
+                      key={evt.id}
+                      className="w-[82%] shrink-0 snap-start md:w-auto md:shrink"
+                    >
+                      <CarteEvenement evt={evt} />
+                    </div>
+                  ))}
+                </div>
+              </>
             )}
           </>
         )}
 
+        <div
+          aria-hidden="true"
+          className="my-10 flex items-center gap-4"
+        >
+          <span className="h-px flex-1 border-t border-dotted border-ink/30" />
+          <span className="box-border flex h-[23px] w-16 shrink-0 items-center justify-between rounded-full bg-black px-2 font-[Arial,sans-serif] text-[13px] leading-none font-bold tracking-[-1px] text-white">
+            <span className="block leading-none">::</span>
+            <span className="block leading-none">::</span>
+          </span>
+          <span className="h-px flex-1 border-t border-dotted border-ink/30" />
+        </div>
+
         <div className="mt-10 grid grid-cols-1 gap-y-10 sm:grid-cols-3 sm:gap-6">
           {decouvertes.map(({ titre, organisateur, message }) => (
             <section key={titre} className="space-y-3">
-              <h2 className="flex flex-col">
-                <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                  Découvrez
-                </span>
-                <span className="text-xl font-bold text-rose-400">{titre}</span>
-              </h2>
+              <SectionHeading eyebrow="Découvrez" title={titre} />
               {organisateursLoading ? (
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-brand-ink">
                   Chargement des recommandations…
                 </p>
               ) : organisateursError ? (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-accent">
                   Erreur de chargement des organisateurs.
                 </p>
               ) : organisateur ? (
                 <CarteOrganisateur org={organisateur} />
               ) : (
-                <p className="text-sm text-gray-400">{message}</p>
+                <p className="text-sm text-brand-ink">{message}</p>
               )}
             </section>
           ))}
@@ -488,8 +479,8 @@ export default function Agenda() {
 
         <CarteAjouterEvenement className="mt-8" />
 
-        <section className="space-y-4 border-t border-gray-200 pt-6 mt-10">
-          <h2 className="text-xl font-bold text-black">
+        <section className="mx-auto mt-10 max-w-prose space-y-4 border-t border-ink/15 pt-6 leading-relaxed">
+          <h2 className="text-xl font-bold text-ink">
             Liste des contests et événements skate en France
           </h2>
           <p>
@@ -546,7 +537,7 @@ export default function Agenda() {
             que soit sa taille.
           </p>
 
-          <h3 className="pt-2 text-lg font-bold text-black">
+          <h3 className="pt-2 text-lg font-bold text-ink">
             Vision pour la scène skate en France
           </h3>
           <p>

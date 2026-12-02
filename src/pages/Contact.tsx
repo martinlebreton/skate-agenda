@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Coffee } from "lucide-react";
 import CarteAjouterEvenement from "../components/CarteAjouterEvenement";
+import PageHeader from "../components/PageHeader";
 
 export default function Contact() {
   return (
@@ -13,23 +14,19 @@ export default function Contact() {
         />
       </Helmet>
 
-      <header className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight text-teal-600">
-          Contact
-        </h1>
-        <p className="text-gray-500 mt-1">
-          Skate Event - L'app des événements skate en France
-        </p>
-      </header>
+      <PageHeader
+        title="Contact"
+        subtitle="Skate Event - L'app des événements skate en France"
+      />
 
       <div className="space-y-8 text-gray-700">
         <CarteAjouterEvenement />
 
-        <section className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-5 text-amber-950 ">
+        <section className="space-y-3 rounded-xl border border-brand-ink/25 bg-white p-5 text-ink">
           <div className="flex items-center gap-2">
             <h2 className="text-lg font-bold">Soutenir le projet</h2>
           </div>
-          <p className="text-amber-900">
+          <p className="text-brand-ink">
             Vous pouvez soutenir le développement et l'hébergement de Skate
             Event en offrant un café :{" "}
           </p>
@@ -38,7 +35,7 @@ export default function Contact() {
               href="https://buymeacoffee.com/martinlebreton"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-100 px-4 py-2 font-semibold text-amber-900 no-underline transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-amber-700"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-ink px-5 py-2 font-semibold text-white no-underline transition-colors hover:bg-brand-ink motion-reduce:transition-none"
             >
               <Coffee size={18} aria-hidden="true" />
               M'offrir un café
@@ -50,7 +47,7 @@ export default function Contact() {
           className="space-y-3 border-t border-gray-200 pt-6"
           id="a-propos"
         >
-          <h2 className="text-lg font-bold text-black">À propos</h2>
+          <h2 className="text-lg font-bold text-ink">À propos</h2>
           <p>Skate Event est développé par pur plaisir du skate.</p>
           <p>
             Les informations des événements et des fiches organisateurs sont

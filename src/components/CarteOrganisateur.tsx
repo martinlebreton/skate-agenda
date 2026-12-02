@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Organisateur } from "../types";
+import Tag from "./Tag";
 
 export default function CarteOrganisateur({ org }: { org: Organisateur }) {
   const infos = org.infosOrganisateur;
@@ -7,21 +8,23 @@ export default function CarteOrganisateur({ org }: { org: Organisateur }) {
   return (
     <Link
       to={`/organisateurs/${org.slug}`}
-      className="group block rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-200 text-inherit no-underline"
+      className="group block overflow-hidden rounded-xl border border-ink/15 bg-white text-inherit no-underline transition-shadow duration-200 hover:shadow-md motion-reduce:transition-none"
     >
       {/* Image */}
       {org.featuredImage ? (
-        <img
-          src={org.featuredImage.node.sourceUrl}
-          alt={org.featuredImage.node.altText || org.title}
-          className="w-full aspect-square bg-gray-100 object-contain"
-        />
+        <div className="aspect-square bg-white p-4">
+          <img
+            src={org.featuredImage.node.sourceUrl}
+            alt={org.featuredImage.node.altText || org.title}
+            className="h-full w-full object-contain"
+          />
+        </div>
       ) : (
-        <div className="w-full aspect-square bg-gray-100 flex items-center justify-center">
+        <div className="flex aspect-square items-center justify-center bg-white p-4">
           <img
             src="/logo-skateevent.svg"
             alt=""
-            className="h-24 w-24 object-contain saturate-0"
+            className="h-full w-full object-contain saturate-0"
           />
         </div>
       )}
@@ -30,12 +33,9 @@ export default function CarteOrganisateur({ org }: { org: Organisateur }) {
         {/* Tags */}
         <div className="flex flex-wrap gap-1.5">
           {org.structures.nodes.map((s) => (
-            <span
-              key={s.slug}
-              className="bg-black text-white text-xs font-semibold px-2 py-0.5 rounded"
-            >
+            <Tag key={s.slug}>
               {s.name}
-            </span>
+            </Tag>
           ))}
         </div>
 
@@ -43,18 +43,13 @@ export default function CarteOrganisateur({ org }: { org: Organisateur }) {
         <h2 className="text-base font-bold leading-snug group-hover:underline">
           {org.title}
         </h2>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {/* Ville */}
           {infos.orgVille && (
-            <p className="text-sm text-gray-500">{infos.orgVille}</p>
+            <p className="text-sm text-brand-ink">{infos.orgVille}</p>
           )}
           {org.regions.nodes.map((r) => (
-            <span
-              key={r.slug}
-              className="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded"
-            >
-              {r.name}
-            </span>
+            <Tag key={r.slug}>{r.name}</Tag>
           ))}
         </div>
       </div>

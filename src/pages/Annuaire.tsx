@@ -3,6 +3,8 @@ import { useOrganisateurs } from "../hooks/useOrganisateurs";
 import CarteOrganisateur from "../components/CarteOrganisateur";
 import { Helmet } from "react-helmet-async";
 import MobileFilters from "../components/MobileFilters";
+import SelectPill from "../components/SelectPill";
+import PageHeader from "../components/PageHeader";
 
 export default function Annuaire() {
   const [filtreRegion, setFiltreRegion] = useState("");
@@ -67,8 +69,6 @@ export default function Annuaire() {
     [organisateurs, filtreRegion, filtreStructure, recherche],
   );
 
-  const selectClass =
-    "text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-black cursor-pointer";
   const actifCount = [filtreRegion, filtreStructure, recherche].filter(
     Boolean,
   ).length;
@@ -85,38 +85,27 @@ export default function Annuaire() {
           content="Découvrez les associations, fédérations et skateshops qui organisent des événements skate partout en France."
         />
       </Helmet>
-      {/* En-tête */}
-      <div className="mb-5 md:mb-8">
-        <p className="mb-2 text-gray-500 md:mt-1">
-          Les organisateurs d'événements skate en France
-        </p>
-        <div className="flex items-center gap-3">
-          <img
-            src="/logo-skateevent.svg"
-            alt=""
-            className="h-12 w-12 shrink-0 rounded-xl"
-          />
-          <h1 className="text-2xl font-bold tracking-tight text-teal-600 sm:text-3xl">
-            Skate Event - L'annuaire
-          </h1>
-        </div>
-      </div>
+      <PageHeader
+        title="Skate Event - L'annuaire"
+        subtitle="Les organisateurs d'événements skate en France"
+      />
 
       {/* Filtres */}
-      <div className="hidden md:flex flex-wrap items-center gap-3 mb-8 p-4 bg-teal-600 rounded-xl">
+      <div className="hidden md:flex flex-wrap items-center gap-3 mb-8 p-4 bg-brand rounded-2xl">
         {/* Recherche texte */}
         <input
           type="text"
+          aria-label="Rechercher un organisateur"
           placeholder="Rechercher un organisateur…"
           value={recherche}
           onChange={(e) => setRecherche(e.target.value)}
-          className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-black min-w-52"
+          className="min-h-11 min-w-64 rounded-full border-2 border-ink bg-white px-4 py-2 text-sm text-ink placeholder:text-gray-600"
         />
 
-        <select
+        <SelectPill
           value={filtreRegion}
-          onChange={(e) => setFiltreRegion(e.target.value)}
-          className={selectClass}
+          label="Filtrer par région"
+          onChange={setFiltreRegion}
         >
           <option value="">Toutes les régions</option>
           {regionsDisponibles.map((r) => (
@@ -124,12 +113,12 @@ export default function Annuaire() {
               {r.name}
             </option>
           ))}
-        </select>
+        </SelectPill>
 
-        <select
+        <SelectPill
           value={filtreStructure}
-          onChange={(e) => setFiltreStructure(e.target.value)}
-          className={selectClass}
+          label="Filtrer par type de structure"
+          onChange={setFiltreStructure}
         >
           <option value="">Tous les types</option>
           {structuresDisponibles.map((s) => (
@@ -137,7 +126,7 @@ export default function Annuaire() {
               {s.name}
             </option>
           ))}
-        </select>
+        </SelectPill>
 
         {actifCount > 0 && (
           <button
@@ -146,7 +135,7 @@ export default function Annuaire() {
               setFiltreStructure("");
               setRecherche("");
             }}
-            className="text-sm px-3 py-2 rounded-lg border bg-black text-white hover:bg-teal-800 transition-colors"
+            className="min-h-11 rounded-full border-2 border-ink bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-ink motion-reduce:transition-none"
           >
             Réinitialiser ({actifCount})
           </button>
@@ -237,7 +226,7 @@ export default function Annuaire() {
       {isLoading && (
         <div
           role="status"
-          className="flex flex-col items-center justify-center gap-3 py-20 text-gray-400"
+          className="flex flex-col items-center justify-center gap-3 py-20 text-brand-ink"
         >
           <img
             src="/logo-skateevent.svg"
@@ -262,7 +251,7 @@ export default function Annuaire() {
           </p>
 
           {resultats.length === 0 ? (
-            <div className="text-center py-20 text-gray-400">
+            <div className="text-center py-20 text-brand-ink">
               Aucun organisateur ne correspond à ces critères.
             </div>
           ) : (

@@ -30,7 +30,7 @@ export default function Nav() {
         to={to}
         aria-current={isActive ? "page" : undefined}
         className={`flex flex-col items-center justify-center gap-1 transition-colors ${
-          isActive ? "text-teal-700" : "text-gray-500 hover:text-gray-900"
+          isActive ? "text-brand-ink" : "text-gray-600 hover:text-ink"
         }`}
       >
         <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -44,7 +44,7 @@ export default function Nav() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <NavLink
             to="/"
-            className="flex items-center gap-2 font-bold text-lg tracking-tight"
+            className="flex items-center gap-2 font-bold text-lg tracking-tight text-ink"
           >
             <img src="/logo-skateevent.svg" alt="" className="h-8 w-8" />
             <span>Skate Event</span>

@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand: #2dd4bf;
+  --color-brand-ink: #0f766e;
+  --color-ink: #111111;
+  --color-accent: #be2f52;
+  --color-page: #faf8f5;
+  --shadow-sticker: 2px 2px 0 var(--color-ink);
+}
+
+@layer base {
+  html :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
 .app-background {
+  background-color: var(--color-page);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.04'/%3E%3C/svg%3E");
 }
 

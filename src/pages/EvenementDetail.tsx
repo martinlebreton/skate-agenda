@@ -14,6 +14,7 @@ import BoutonPartagerEvenement from "../components/BoutonPartagerEvenement";
 import MiniCarteOrganisateur from "../components/MiniCarteOrganisateur";
 import { CircleHelp } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import Tag from "../components/Tag";
 
 export default function EvenementDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -21,7 +22,7 @@ export default function EvenementDetail() {
 
   if (isLoading)
     return (
-      <div className="flex items-center justify-center py-40 text-gray-400">
+      <div className="flex items-center justify-center py-40 text-brand-ink">
         Chargement…
       </div>
     );
@@ -84,7 +85,7 @@ export default function EvenementDetail() {
       {/* Retour */}
       <Link
         to="/agenda"
-        className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-black transition-colors mb-6"
+        className="mb-6 inline-flex min-h-11 items-center gap-1 text-sm text-brand-ink transition-colors hover:text-ink motion-reduce:transition-none"
       >
         ← Retour à l'agenda
       </Link>
@@ -101,34 +102,21 @@ export default function EvenementDetail() {
       {/* Tags */}
       <div className="flex flex-wrap gap-2 mb-4">
         {evt.typeEvts.nodes.map((t) => (
-          <span
-            key={t.slug}
-            className="bg-black text-white text-xs font-semibold px-3 py-1 rounded-full"
-          >
-            {t.name}
-          </span>
+          <Tag key={t.slug}>{t.name}</Tag>
         ))}
         {evt.disciplines.nodes.map((d) => (
-          <span
-            key={d.slug}
-            className="bg-teal-800 text-teal-100 text-xs px-3 py-1 rounded-full"
-          >
+          <Tag key={d.slug} variant="discipline">
             {d.name}
-          </span>
+          </Tag>
         ))}
         {evt.regions.nodes.map((r) => (
-          <span
-            key={r.slug}
-            className="bg-teal-100 text-teal-800 text-xs px-3 py-1 rounded-full"
-          >
-            {r.name}
-          </span>
+          <Tag key={r.slug}>{r.name}</Tag>
         ))}
       </div>
 
       {/* Titre */}
       <div className="mb-6 flex items-start justify-between gap-3">
-        <h1 className="min-w-0 flex-1 text-4xl text-teal-600 font-bold tracking-tight">
+        <h1 className="min-w-0 flex-1 text-4xl font-bold tracking-tight text-brand-ink">
           {evt.title}
         </h1>
         <BoutonPartagerEvenement
@@ -139,10 +127,10 @@ export default function EvenementDetail() {
       </div>
 
       {/* Infos clés */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 p-5 bg-gray-100 rounded-2xl">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 p-5 bg-white rounded-2xl">
         {/* Dates */}
         <div>
-          <p className="text-xs text-gray-400 uppercase font-semibold mb-1">
+          <p className="mb-1 text-xs font-semibold uppercase text-gray-600">
             Date
           </p>
           <p className="text-sm font-medium">
@@ -153,7 +141,7 @@ export default function EvenementDetail() {
         {/* Localisation */}
         {(info.lieu || info.ville) && (
           <div>
-            <p className="text-xs text-gray-400 uppercase font-semibold mb-1">
+            <p className="mb-1 text-xs font-semibold uppercase text-gray-600">
               Lieu
             </p>
             <p className="text-sm font-medium">
@@ -165,7 +153,7 @@ export default function EvenementDetail() {
         {/* Tarif */}
         {info.payant && (
           <div>
-            <p className="text-xs text-gray-400 uppercase font-semibold mb-1">
+            <p className="mb-1 text-xs font-semibold uppercase text-gray-600">
               Tarif
             </p>
             <p className="text-sm font-medium">
@@ -177,7 +165,7 @@ export default function EvenementDetail() {
         {/* Infos pratiques */}
         {info.infosPratiques && info.infosPratiques.length > 0 && (
           <div>
-            <p className="text-xs text-gray-400 uppercase font-semibold mb-1">
+            <p className="mb-1 text-xs font-semibold uppercase text-gray-600">
               Sur place
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -229,7 +217,7 @@ export default function EvenementDetail() {
           </div>
         )}
 
-      <p className="mt-10 flex items-start gap-2 border-t border-gray-200 pt-5 text-xs leading-relaxed text-gray-400">
+      <p className="mt-10 flex items-start gap-2 border-t border-gray-200 pt-5 text-xs leading-relaxed text-gray-600">
         <Link
           to="/contact#a-propos"
           className="font-medium text-gray-700 underline underline-offset-2"

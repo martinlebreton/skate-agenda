@@ -8,7 +8,7 @@ import Contact from "./pages/Contact";
 
 export default function App() {
   return (
-    <div className="app-background min-h-screen bg-white">
+    <div className="app-background min-h-screen bg-page">
       <Nav />
       <main className="pb-28 md:pb-0">
         <Routes>

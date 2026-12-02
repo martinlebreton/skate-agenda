@@ -5,6 +5,7 @@ import {
   formatLocalisation,
   formatTarif,
 } from "../utils/formatters";
+import Tag from "./Tag";
 
 export default function MiniCarteEvenement({ evt }: { evt: Evenement }) {
   const info = evt.infoEvenement;
@@ -31,20 +32,12 @@ export default function MiniCarteEvenement({ evt }: { evt: Evenement }) {
         {/* Tags */}
         <div className="flex flex-wrap gap-1">
           {evt.typeEvts.nodes.map((t) => (
-            <span
-              key={t.slug}
-              className="bg-black text-white text-xs font-semibold px-2 py-0.5 rounded"
-            >
-              {t.name}
-            </span>
+            <Tag key={t.slug}>{t.name}</Tag>
           ))}
           {evt.disciplines.nodes.map((d) => (
-            <span
-              key={d.slug}
-              className="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded"
-            >
+            <Tag key={d.slug} variant="discipline">
               {d.name}
-            </span>
+            </Tag>
           ))}
         </div>
 
@@ -52,7 +45,7 @@ export default function MiniCarteEvenement({ evt }: { evt: Evenement }) {
         <p className="font-semibold text-sm truncate">{evt.title}</p>
 
         {/* Date + localisation */}
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-gray-600">
           📅 {formatDate(info.dateDeDebut)}
           {(info.lieu || info.ville) && (
             <>
@@ -64,7 +57,7 @@ export default function MiniCarteEvenement({ evt }: { evt: Evenement }) {
 
         {/* Tarif */}
         {info.payant && (
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-gray-600">
             🎟 {formatTarif(info.payant, info.tarif)}
           </p>
         )}

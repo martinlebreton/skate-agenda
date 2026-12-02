@@ -2,28 +2,37 @@ import { Link } from "react-router-dom";
 import type { Evenement } from "../types";
 import BoutonPartagerEvenement from "./BoutonPartagerEvenement";
 import { formatTarif, formatLocalisation } from "../utils/formatters";
+import Bolts from "./Bolts";
+import DateBadge from "./DateBadge";
+import Tag from "./Tag";
 
 export default function CarteEvenement({ evt }: { evt: Evenement }) {
   const info = evt.infoEvenement;
-  const dateDebut = new Date(info.dateDeDebut);
-  const jourBadge = dateDebut.toLocaleDateString("fr-FR", { day: "2-digit" });
-  const moisBadge = dateDebut
-    .toLocaleDateString("fr-FR", { month: "short" })
-    .replace(/\.$/, "")
-    .toLocaleUpperCase("fr-FR");
+  const localisation = formatLocalisation(
+    info.lieu,
+    info.ville,
+    info.departement,
+  ).split(" — ");
+  const [lieu, ville] = localisation;
+  const altImage =
+    evt.featuredImage?.node.altText ||
+    [evt.title, localisation.join(", ")].filter(Boolean).join(" — ");
 
   return (
-    <article className="group rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-200">
+    <article className="group overflow-hidden rounded-xl border border-ink/15 bg-white transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md focus-within:-translate-y-0.5 focus-within:shadow-md active:scale-[0.99] motion-reduce:hover:translate-none motion-reduce:focus-within:translate-none motion-reduce:active:scale-100 motion-reduce:transition-none">
       {/* Image */}
-      <Link to={`/agenda/${evt.slug}`} className="relative block h-56">
+      <Link
+        to={`/agenda/${evt.slug}`}
+        className="relative block h-56 overflow-hidden"
+      >
         {evt.featuredImage ? (
           <img
             src={evt.featuredImage.node.sourceUrl}
-            alt={evt.featuredImage.node.altText || evt.title}
-            className="h-full w-full object-cover"
+            alt={altImage}
+            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.03] group-focus-within:scale-[1.03] motion-reduce:group-hover:scale-100 motion-reduce:group-focus-within:scale-100 motion-reduce:transition-none"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gray-100">
+          <div className="flex h-full w-full items-center justify-center bg-page">
             <img
               src="/logo-skateevent.svg"
               alt=""
@@ -31,35 +40,19 @@ export default function CarteEvenement({ evt }: { evt: Evenement }) {
             />
           </div>
         )}
-        <time
-          dateTime={info.dateDeDebut}
-          className="absolute right-3 top-3 flex h-14 w-14 flex-col items-center justify-center rounded-md border border-gray-100 bg-white text-gray-900 shadow-sm"
-        >
-          <span className="text-lg font-bold leading-none">{jourBadge}</span>
-          <span className="mt-1 text-[10px] font-semibold leading-none">
-            {moisBadge}
-          </span>
-        </time>
+        <DateBadge date={info.dateDeDebut} />
       </Link>
 
       <div className="p-4 flex flex-col gap-2">
         {/* Tags taxonomies */}
         <div className="flex flex-wrap gap-1.5">
           {evt.typeEvts.nodes.map((t) => (
-            <span
-              key={t.slug}
-              className="bg-black text-white text-xs font-semibold px-2 py-0.5 rounded-full"
-            >
-              {t.name}
-            </span>
+            <Tag key={t.slug}>{t.name}</Tag>
           ))}
           {evt.disciplines.nodes.map((d) => (
-            <span
-              key={d.slug}
-              className="bg-teal-800 text-teal-100 text-xs px-2 py-0.5 rounded-full"
-            >
+            <Tag key={d.slug} variant="discipline">
               {d.name}
-            </span>
+            </Tag>
           ))}
         </div>
 
@@ -81,15 +74,17 @@ export default function CarteEvenement({ evt }: { evt: Evenement }) {
           to={`/agenda/${evt.slug}`}
           className="flex flex-col gap-2 text-inherit no-underline"
         >
-          {(info.lieu || info.ville) && (
-            <p className="text-sm text-gray-500">
-              {formatLocalisation(info.lieu, info.ville, info.departement)}
+          {localisation.length > 1 || localisation[0] ? (
+            <p className="flex flex-wrap items-center gap-1.5 text-sm text-brand-ink">
+              {lieu}
+              {lieu && ville && <Bolts className="h-2 w-5 shrink-0" />}
+              {ville}
             </p>
-          )}
+          ) : null}
 
           {/* Tarif */}
           {info.payant && (
-            <p className="text-sm font-semibold">
+            <p className="text-sm font-semibold text-ink">
               {formatTarif(info.payant, info.tarif)}
             </p>
           )}

@@ -1,6 +1,7 @@
 import { Filter, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import FilterPill from "./FilterPill";
 
 export type MobileFilterOption = {
   value: string;
@@ -49,6 +50,7 @@ export default function MobileFilters({
   const touchStartY = useRef<number | null>(null);
 
   useEffect(() => {
+    const trigger = triggerRef.current;
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
@@ -84,7 +86,7 @@ export default function MobileFilters({
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
-      triggerRef.current?.focus();
+      trigger?.focus();
     };
   }, [open]);
 
@@ -92,21 +94,33 @@ export default function MobileFilters({
 
   return (
     <div className="md:hidden">
-      <div className="sticky top-0 z-30 -mx-4 border-b border-gray-100 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
+      <div className="sticky top-0 z-30 -mx-4 border-b border-ink/15 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
         <div className="flex items-center gap-2">
-          <div className="flex h-10 min-w-0 flex-1 items-center gap-2 overflow-x-auto scrollbar-none">
-            {quickPills}
-          </div>
+          {!search && (
+            <div className="flex h-11 min-w-0 flex-1 items-center gap-2 overflow-x-auto scrollbar-none">
+              {quickPills}
+            </div>
+          )}
+          {search && (
+            <input
+              type="search"
+              aria-label={search.title}
+              value={search.value}
+              onChange={(event) => search.onChange(event.target.value)}
+              placeholder={search.placeholder}
+              className="min-h-11 min-w-0 flex-1 rounded-full border-2 border-ink bg-white px-3 py-2 text-sm text-ink placeholder:text-gray-600"
+            />
+          )}
           <button
             ref={triggerRef}
             type="button"
             onClick={() => setOpen(true)}
-            className="relative flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-gray-300 px-3 text-sm font-semibold text-gray-800"
+            className="relative flex h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3 text-sm font-semibold text-ink hover:bg-page motion-reduce:transition-none"
           >
             <Filter size={16} aria-hidden="true" />
             Filtres
             {activeFilters.length > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-teal-700 px-1 text-[10px] text-white">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[10px] text-white">
                 {activeFilters.length}
               </span>
             )}
@@ -121,7 +135,7 @@ export default function MobileFilters({
               key={filter.key}
               type="button"
               onClick={filter.onRemove}
-              className="flex shrink-0 items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-medium text-teal-900"
+              className="flex min-h-11 shrink-0 items-center gap-1 rounded-full border-2 border-ink bg-brand px-3 py-1.5 text-xs font-medium text-ink"
             >
               {filter.label}
               <X size={12} aria-hidden="true" />
@@ -142,7 +156,7 @@ export default function MobileFilters({
             role="dialog"
             aria-modal="true"
             aria-label="Filtres"
-            className="flex max-h-[85vh] w-full flex-col rounded-t-2xl bg-white shadow-2xl"
+            className="flex max-h-[85vh] w-full flex-col rounded-t-2xl bg-white text-ink shadow-2xl"
             onTouchStart={(event) => {
               touchStartY.current = event.touches[0].clientY;
             }}
@@ -154,78 +168,50 @@ export default function MobileFilters({
               touchStartY.current = null;
             }}
           >
-            <div className="flex h-14 shrink-0 items-center justify-between border-b border-gray-100 px-4">
-              <h2 className="font-bold text-gray-900">Filtres</h2>
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-ink/15 px-4">
+              <h2 className="font-bold text-ink">Filtres</h2>
               <button
                 type="button"
                 onClick={closeSheet}
                 aria-label="Fermer les filtres"
-                className="flex h-9 w-9 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-page"
               >
                 <X size={20} aria-hidden="true" />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 py-5">
-              {search && (
-                <section className="mb-6">
-                  <label
-                    htmlFor="mobile-filter-search"
-                    className="mb-3 block text-sm font-bold text-gray-900"
-                  >
-                    {search.title}
-                  </label>
-                  <input
-                    id="mobile-filter-search"
-                    type="search"
-                    value={search.value}
-                    onChange={(event) => search.onChange(event.target.value)}
-                    placeholder={search.placeholder}
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-teal-500"
-                  />
-                </section>
-              )}
               {sections.map((section) => (
                 <section key={section.id} className="mb-6 last:mb-0">
-                  <h3 className="mb-3 text-sm font-bold text-gray-900">
+                  <h3 className="mb-3 text-sm font-bold text-ink">
                     {section.title}
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {section.options.map((option) => {
-                      const selected = section.value === option.value;
-                      return (
-                        <button
-                          key={option.value || "all"}
-                          type="button"
-                          aria-pressed={selected}
-                          onClick={() => section.onChange(option.value)}
-                          className={`rounded-full border px-3 py-2 text-sm transition-colors ${
-                            selected
-                              ? "border-teal-400 bg-teal-400 text-gray-950"
-                              : "border-gray-200 bg-white text-gray-700"
-                          }`}
-                        >
-                          {option.label}
-                        </button>
-                      );
-                    })}
+                    {section.options.map((option) => (
+                      <FilterPill
+                        key={option.value || "all"}
+                        label={option.label}
+                        active={section.value === option.value}
+                        onClick={() => section.onChange(option.value)}
+                      />
+                    ))}
                   </div>
                 </section>
               ))}
             </div>
 
-            <div className="flex shrink-0 gap-3 border-t border-gray-100 bg-white px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3">
+            <div className="flex shrink-0 gap-3 border-t border-ink/15 bg-white px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3">
               <button
                 type="button"
                 onClick={onReset}
-                className="flex-1 rounded-xl border border-gray-300 px-4 py-3 text-sm font-semibold text-gray-700"
+                className="min-h-11 flex-1 rounded-full border-2 border-ink bg-white px-4 py-3 text-sm font-semibold text-ink hover:bg-page"
               >
                 Réinitialiser
               </button>
               <button
                 type="button"
                 onClick={closeSheet}
-                className="flex-[1.5] rounded-xl bg-teal-400 px-4 py-3 text-sm font-bold text-gray-950"
+                className="min-h-11 flex-[1.5] rounded-full border-2 border-ink bg-brand px-4 py-3 text-sm font-bold text-ink"
               >
                 Voir {resultCount} résultat{resultCount > 1 ? "s" : ""}
               </button>
